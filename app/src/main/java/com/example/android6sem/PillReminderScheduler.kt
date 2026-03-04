@@ -25,30 +25,19 @@ class PillReminderScheduler(private val context: Context) {
 
         val calendar = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, 20)
-            set(Calendar.MINUTE, 8)
+            set(Calendar.MINUTE, 18)
             set(Calendar.SECOND, 0)
 
-            // Если текущее время уже после 20:00, ставим на завтра
             if (timeInMillis <= System.currentTimeMillis()) {
                 add(Calendar.DAY_OF_YEAR, 1)
             }
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (alarmManager.canScheduleExactAlarms()) {
-                alarmManager.setExactAndAllowWhileIdle(
-                    AlarmManager.RTC_WAKEUP,
-                    calendar.timeInMillis,
-                    pendingIntent
-                )
-            }
-        } else {
-            alarmManager.setExactAndAllowWhileIdle(
-                AlarmManager.RTC_WAKEUP,
-                calendar.timeInMillis,
-                pendingIntent
-            )
-        }
+        alarmManager.setExactAndAllowWhileIdle(
+            AlarmManager.RTC_WAKEUP,
+            calendar.timeInMillis,
+            pendingIntent
+        )
     }
 
     fun cancelReminder() {
@@ -66,7 +55,7 @@ class PillReminderScheduler(private val context: Context) {
     fun getNextReminderTime(): String {
         val calendar = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, 20)
-            set(Calendar.MINUTE, 8)
+            set(Calendar.MINUTE, 18)
             set(Calendar.SECOND, 0)
         }
 
