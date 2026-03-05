@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "userId": 1,
+    "title": "Красивый закат сегодня",
+    "body": "Смотрите, какой цвет неба",
+    "avatarUrl": "https://i.pravatar.cc/150?img=1"
+  },
+  {
+    "id": 2,
+    "userId": 2,
+    "title": "Новый кофе-мастер-класс",
+    "body": "Приходите все, будем учиться",
+    "avatarUrl": "https://i.pravatar.cc/150?img=2"
+  },
+  {
+    "id": 3,
+    "userId": 3,
+    "title": "Лучшие книги 2025",
+    "body": "Подборка самых интересных книг",
+    "avatarUrl": "https://i.pravatar.cc/150?img=3"
+  },
+  {
+    "id": 4,
+    "userId": 4,
+    "title": "Путешествие в горы",
+    "body": "Фото с недавнего похода",
+    "avatarUrl": "https://i.pravatar.cc/150?img=4"
+  },
+  {
+    "id": 5,
+    "userId": 5,
+    "title": "Моя любимая песня",
+    "body": "Сегодня слушаю рок",
+    "avatarUrl": "https://i.pravatar.cc/150?img=5"
+  },
+  {
+    "id": 6,
+    "userId": 6,
+    "title": "Рецепт пасты",
+    "body": "Лёгкий ужин для всей семьи",
+    "avatarUrl": "https://i.pravatar.cc/150?img=6"
+  },
+  {
+    "id": 7,
+    "userId": 7,
+    "title": "Фотография с пляжа",
+    "body": "Красивый закат на море",
+    "avatarUrl": "https://i.pravatar.cc/150?img=7"
+  },
+  {
+    "id": 8,
+    "userId": 8,
+    "title": "Обзор нового фильма",
+    "body": "Рекомендую посмотреть всем",
+    "avatarUrl": "https://i.pravatar.cc/150?img=8"
+  },
+  {
+    "id": 9,
+    "userId": 9,
+    "title": "Советы по программированию",
+    "body": "Полезные лайфхаки для Kotlin",
+    "avatarUrl": "https://i.pravatar.cc/150?img=9"
+  },
+  {
+    "id": 10,
+    "userId": 10,
+    "title": "Идеи для фотосессии",
+    "body": "Как сделать красивые фото",
+    "avatarUrl": "https://i.pravatar.cc/150?img=10"
+  },
+  {
+    "id": 11,
+    "userId": 11,
+    "title": "Лучшие игры на ПК",
+    "body": "Топ-5 игр, которые стоит попробовать",
+    "avatarUrl": "https://i.pravatar.cc/150?img=11"
+  },
+  {
+    "id": 12,
+    "userId": 12,
+    "title": "Мотивация на день",
+    "body": "Начни утро с хорошего настроения",
+    "avatarUrl": "https://i.pravatar.cc/150?img=12"
+  },
+  {
+    "id": 13,
+    "userId": 13,
+    "title": "Идеи для хобби",
+    "body": "Что можно делать дома",
+    "avatarUrl": "https://i.pravatar.cc/150?img=13"
+  },
+  {
+    "id": 14,
+    "userId": 14,
+    "title": "Советы по учёбе",
+    "body": "Как быстро запоминать информацию",
+    "avatarUrl": "https://i.pravatar.cc/150?img=14"
+  },
+  {
+    "id": 15,
+    "userId": 15,
+    "title": "План на выходные",
+    "body": "Чем заняться, чтобы отдохнуть",
+    "avatarUrl": "https://i.pravatar.cc/150?img=15"
+  }
+]
