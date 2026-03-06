@@ -1,47 +1,105 @@
 package com.example.android6sem
 
+import android.content.*
 import android.os.Bundle
+import android.os.IBinder
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.android6sem.ui.theme.Android6semTheme
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.*
 
 class MainActivity : ComponentActivity() {
+
+    private var service: RandomNumberService? = null
+    private var bound = false
+
+    private var number by mutableStateOf(0)
+
+    private val activityScope = CoroutineScope(Dispatchers.Main)
+
+    private val connection = object : ServiceConnection {
+
+        override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
+            val randomBinder = binder as RandomNumberService.RandomBinder
+            service = randomBinder.getService()
+            bound = true
+
+            startUpdatingNumber()
+        }
+
+        override fun onServiceDisconnected(name: ComponentName?) {
+            bound = false
+            service = null
+        }
+    }
+
+    private fun startUpdatingNumber() {
+        activityScope.launch {
+            while (bound) {
+                number = service?.getRandomNumber() ?: 0
+                delay(1000)
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
         setContent {
-            Android6semTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+
+                    Text(
+                        text = number.toString(),
+                        style = MaterialTheme.typography.displayLarge
                     )
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Button(onClick = {
+
+                        val intent = Intent(this@MainActivity, RandomNumberService::class.java)
+                        bindService(intent, connection, Context.BIND_AUTO_CREATE)
+
+                    }) {
+                        Text("Подключиться")
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Button(onClick = {
+
+                        if (bound) {
+                            unbindService(connection)
+                            bound = false
+                        }
+
+                    }) {
+                        Text("Отключиться")
+                    }
                 }
             }
         }
     }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+    override fun onDestroy() {
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Android6semTheme {
-        Greeting("Android")
+        if (bound) {
+            unbindService(connection)
+        }
+
+        super.onDestroy()
     }
 }
