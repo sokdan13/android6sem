@@ -1,0 +1,422 @@
+[
+  {
+    "id": 1,
+    "full_name": "google/compose",
+    "description": "Modern UI toolkit for Android",
+    "stargazers_count": 15000,
+    "language": "Kotlin"
+  },
+  {
+    "id": 2,
+    "full_name": "facebook/react",
+    "description": "A declarative JavaScript library for building user interfaces",
+    "stargazers_count": 220000,
+    "language": "JavaScript"
+  },
+  {
+    "id": 3,
+    "full_name": "tensorflow/tensorflow",
+    "description": "An Open Source Machine Learning Framework",
+    "stargazers_count": 180000,
+    "language": "Python"
+  },
+  {
+    "id": 4,
+    "full_name": "microsoft/vscode",
+    "description": "Visual Studio Code",
+    "stargazers_count": 160000,
+    "language": "TypeScript"
+  },
+  {
+    "id": 5,
+    "full_name": "apple/swift",
+    "description": "The Swift Programming Language",
+    "stargazers_count": 66000,
+    "language": "C++"
+  },
+  {
+    "id": 6,
+    "full_name": "kubernetes/kubernetes",
+    "description": "Production-Grade Container Orchestration",
+    "stargazers_count": 107000,
+    "language": "Go"
+  },
+  {
+    "id": 7,
+    "full_name": "flutter/flutter",
+    "description": "Flutter makes it easy to build beautiful apps",
+    "stargazers_count": 162000,
+    "language": "Dart"
+  },
+  {
+    "id": 8,
+    "full_name": "nodejs/node",
+    "description": "Node.js JavaScript runtime",
+    "stargazers_count": 104000,
+    "language": "JavaScript"
+  },
+  {
+    "id": 9,
+    "full_name": "golang/go",
+    "description": "The Go programming language",
+    "stargazers_count": 120000,
+    "language": "Go"
+  },
+  {
+    "id": 10,
+    "full_name": "pytorch/pytorch",
+    "description": "Tensors and Dynamic neural networks",
+    "stargazers_count": 78000,
+    "language": "Python"
+  },
+  {
+    "id": 11,
+    "full_name": "spring-projects/spring-boot",
+    "description": "Spring Boot makes it easy to create Spring-powered apps",
+    "stargazers_count": 73000,
+    "language": "Java"
+  },
+  {
+    "id": 12,
+    "full_name": "square/retrofit",
+    "description": "A type-safe HTTP client for Android and Java",
+    "stargazers_count": 42000,
+    "language": "Java"
+  },
+  {
+    "id": 13,
+    "full_name": "square/okhttp",
+    "description": "Square's meticulous HTTP client for Java and Kotlin",
+    "stargazers_count": 45000,
+    "language": "Kotlin"
+  },
+  {
+    "id": 14,
+    "full_name": "chrisbanes/tivi",
+    "description": "Tivi is a TV show tracking Android app",
+    "stargazers_count": 6400,
+    "language": "Kotlin"
+  },
+  {
+    "id": 15,
+    "full_name": "nickbutcher/plaid",
+    "description": "An Android app which showcases Material Design",
+    "stargazers_count": 16000,
+    "language": "Kotlin"
+  },
+  {
+    "id": 16,
+    "full_name": "android/architecture-samples",
+    "description": "Sample Android apps using architecture components",
+    "stargazers_count": 43000,
+    "language": "Kotlin"
+  },
+  {
+    "id": 17,
+    "full_name": "airbnb/lottie-android",
+    "description": "Render After Effects animations natively",
+    "stargazers_count": 34000,
+    "language": "Java"
+  },
+  {
+    "id": 18,
+    "full_name": "bumptech/glide",
+    "description": "An image loading library for Android",
+    "stargazers_count": 34000,
+    "language": "Java"
+  },
+  {
+    "id": 19,
+    "full_name": "CymChad/BaseRecyclerViewAdapterHelper",
+    "description": "Powerful and flexible RecyclerView Adapter",
+    "stargazers_count": 24000,
+    "language": "Java"
+  },
+  {
+    "id": 20,
+    "full_name": "facebook/stetho",
+    "description": "A debug bridge for Android applications",
+    "stargazers_count": 18000,
+    "language": "Java"
+  },
+  {
+    "id": 21,
+    "full_name": "google/iosched",
+    "description": "The Google I/O Android App",
+    "stargazers_count": 21000,
+    "language": "Kotlin"
+  },
+  {
+    "id": 22,
+    "full_name": "Kotlin/kotlinx.coroutines",
+    "description": "Library support for Kotlin coroutines",
+    "stargazers_count": 12700,
+    "language": "Kotlin"
+  },
+  {
+    "id": 23,
+    "full_name": "JetBrains/kotlin",
+    "description": "The Kotlin Programming Language",
+    "stargazers_count": 48000,
+    "language": "Kotlin"
+  },
+  {
+    "id": 24,
+    "full_name": "apache/kafka",
+    "description": "Apache Kafka distributed streaming platform",
+    "stargazers_count": 27000,
+    "language": "Java"
+  },
+  {
+    "id": 25,
+    "full_name": "elastic/elasticsearch",
+    "description": "Free and Open, Distributed RESTful Search Engine",
+    "stargazers_count": 67000,
+    "language": "Java"
+  },
+  {
+    "id": 26,
+    "full_name": "redis/redis",
+    "description": "Redis is an in-memory database",
+    "stargazers_count": 65000,
+    "language": "C"
+  },
+  {
+    "id": 27,
+    "full_name": "vuejs/vue",
+    "description": "The Progressive JavaScript Framework",
+    "stargazers_count": 207000,
+    "language": "JavaScript"
+  },
+  {
+    "id": 28,
+    "full_name": "angular/angular",
+    "description": "The modern web developer's platform",
+    "stargazers_count": 94000,
+    "language": "TypeScript"
+  },
+  {
+    "id": 29,
+    "full_name": "denoland/deno",
+    "description": "A modern runtime for JavaScript and TypeScript",
+    "stargazers_count": 93000,
+    "language": "Rust"
+  },
+  {
+    "id": 30,
+    "full_name": "rust-lang/rust",
+    "description": "Empowering everyone to build reliable software",
+    "stargazers_count": 93000,
+    "language": "Rust"
+  },
+  {
+    "id": 31,
+    "full_name": "mozilla/gecko-dev",
+    "description": "Firefox browser engine",
+    "stargazers_count": 3200,
+    "language": "C++"
+  },
+  {
+    "id": 32,
+    "full_name": "opencv/opencv",
+    "description": "Open Source Computer Vision Library",
+    "stargazers_count": 75000,
+    "language": "C++"
+  },
+  {
+    "id": 33,
+    "full_name": "django/django",
+    "description": "The web framework for perfectionists with deadlines",
+    "stargazers_count": 77000,
+    "language": "Python"
+  },
+  {
+    "id": 34,
+    "full_name": "rails/rails",
+    "description": "Ruby on Rails",
+    "stargazers_count": 55000,
+    "language": "Ruby"
+  },
+  {
+    "id": 35,
+    "full_name": "php/php-src",
+    "description": "The PHP Interpreter",
+    "stargazers_count": 37000,
+    "language": "C"
+  },
+  {
+    "id": 36,
+    "full_name": "mongodb/mongo",
+    "description": "The MongoDB Database",
+    "stargazers_count": 25000,
+    "language": "C++"
+  },
+  {
+    "id": 37,
+    "full_name": "postgres/postgres",
+    "description": "PostgreSQL object-relational database system",
+    "stargazers_count": 14000,
+    "language": "C"
+  },
+  {
+    "id": 38,
+    "full_name": "ReactiveX/RxJava",
+    "description": "RxJava – Reactive Extensions for the JVM",
+    "stargazers_count": 47000,
+    "language": "Java"
+  },
+  {
+    "id": 39,
+    "full_name": "ReactiveX/RxKotlin",
+    "description": "RxJava bindings for Kotlin",
+    "stargazers_count": 7000,
+    "language": "Kotlin"
+  },
+  {
+    "id": 40,
+    "full_name": "JakeWharton/butterknife",
+    "description": "Field and method binding for Android views",
+    "stargazers_count": 25000,
+    "language": "Java"
+  },
+  {
+    "id": 41,
+    "full_name": "JakeWharton/timber",
+    "description": "A logger with a small API",
+    "stargazers_count": 10000,
+    "language": "Kotlin"
+  },
+  {
+    "id": 42,
+    "full_name": "google/guava",
+    "description": "Google core libraries for Java",
+    "stargazers_count": 49000,
+    "language": "Java"
+  },
+  {
+    "id": 43,
+    "full_name": "apache/flink",
+    "description": "Apache Flink stateful computations over data streams",
+    "stargazers_count": 23000,
+    "language": "Java"
+  },
+  {
+    "id": 44,
+    "full_name": "apache/spark",
+    "description": "Apache Spark unified analytics engine",
+    "stargazers_count": 38000,
+    "language": "Scala"
+  },
+  {
+    "id": 45,
+    "full_name": "hashicorp/terraform",
+    "description": "Infrastructure as Code",
+    "stargazers_count": 41000,
+    "language": "Go"
+  },
+  {
+    "id": 46,
+    "full_name": "docker/compose",
+    "description": "Define and run multi-container Docker applications",
+    "stargazers_count": 32000,
+    "language": "Go"
+  },
+  {
+    "id": 47,
+    "full_name": "prometheus/prometheus",
+    "description": "The Prometheus monitoring system",
+    "stargazers_count": 53000,
+    "language": "Go"
+  },
+  {
+    "id": 48,
+    "full_name": "grafana/grafana",
+    "description": "The open observability platform",
+    "stargazers_count": 60000,
+    "language": "TypeScript"
+  },
+  {
+    "id": 49,
+    "full_name": "jenkinsci/jenkins",
+    "description": "Jenkins automation server",
+    "stargazers_count": 22000,
+    "language": "Java"
+  },
+  {
+    "id": 50,
+    "full_name": "ansible/ansible",
+    "description": "Ansible is a radically simple IT automation platform",
+    "stargazers_count": 61000,
+    "language": "Python"
+  },
+  {
+    "id": 51,
+    "full_name": "numpy/numpy",
+    "description": "The fundamental package for scientific computing",
+    "stargazers_count": 26000,
+    "language": "Python"
+  },
+  {
+    "id": 52,
+    "full_name": "pandas-dev/pandas",
+    "description": "Flexible and powerful data analysis library",
+    "stargazers_count": 42000,
+    "language": "Python"
+  },
+  {
+    "id": 53,
+    "full_name": "scikit-learn/scikit-learn",
+    "description": "Machine learning in Python",
+    "stargazers_count": 58000,
+    "language": "Python"
+  },
+  {
+    "id": 54,
+    "full_name": "google/material-design-icons",
+    "description": "Material Design icons by Google",
+    "stargazers_count": 48000,
+    "language": "Not Code"
+  },
+  {
+    "id": 55,
+    "full_name": "twbs/bootstrap",
+    "description": "The most popular CSS framework",
+    "stargazers_count": 168000,
+    "language": "JavaScript"
+  },
+  {
+    "id": 56,
+    "full_name": "tailwindlabs/tailwindcss",
+    "description": "A utility-first CSS framework",
+    "stargazers_count": 78000,
+    "language": "JavaScript"
+  },
+  {
+    "id": 57,
+    "full_name": "vercel/next.js",
+    "description": "The React Framework",
+    "stargazers_count": 120000,
+    "language": "JavaScript"
+  },
+  {
+    "id": 58,
+    "full_name": "facebook/react-native",
+    "description": "Framework for building native apps using React",
+    "stargazers_count": 115000,
+    "language": "JavaScript"
+  },
+  {
+    "id": 59,
+    "full_name": "expo/expo",
+    "description": "Platform for making universal native apps",
+    "stargazers_count": 27000,
+    "language": "TypeScript"
+  },
+  {
+    "id": 60,
+    "full_name": "ionic-team/ionic-framework",
+    "description": "Build amazing mobile apps with web technologies",
+    "stargazers_count": 50000,
+    "language": "TypeScript"
+  }
+]
