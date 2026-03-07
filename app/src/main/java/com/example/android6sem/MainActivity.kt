@@ -116,18 +116,15 @@ class MainActivity : ComponentActivity() {
         resultSetter: (String) -> Unit
     ) {
         lifecycleScope.launch {
-            // Используем getWorkInfosForUniqueWork (без LiveData)
             workManager
                 .getWorkInfosForUniqueWorkFlow("photo_chain")
                 .collectLatest { workInfos ->
                     if (workInfos.isEmpty()) return@collectLatest
 
-                    // Находим текущий выполняющийся WorkInfo
                     val runningWork = workInfos.firstOrNull {
                         it.state == WorkInfo.State.RUNNING
                     }
 
-                    // Если есть выполняющийся, показываем его
                     val currentWork = runningWork ?: workInfos.last()
 
                     val progress = currentWork.progress.getInt("progress", 0)
@@ -146,13 +143,11 @@ class MainActivity : ComponentActivity() {
                         }
 
                         WorkInfo.State.SUCCEEDED -> {
-                            // Проверяем, все ли работники завершены
                             val allSucceeded = workInfos.all {
                                 it.state == WorkInfo.State.SUCCEEDED
                             }
 
                             if (allSucceeded) {
-                                // Берем результат из последнего работника (UploadWorker)
                                 val uploadWork = workInfos.find {
                                     it.tags.contains("upload")
                                 }

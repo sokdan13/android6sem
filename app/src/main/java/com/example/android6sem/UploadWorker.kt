@@ -15,7 +15,6 @@ class UploadWorker(
         return try {
             val path = inputData.getString("photo_path") ?: return Result.failure()
 
-            // Имитация загрузки с прогрессом
             for (i in 1..100 step 10) {
                 setProgress(workDataOf("progress" to i))
                 delay(200)

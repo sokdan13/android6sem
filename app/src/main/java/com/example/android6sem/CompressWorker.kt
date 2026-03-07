@@ -13,7 +13,7 @@ class CompressWorker(
 
     override suspend fun doWork(): Result {
         return try {
-            // Имитация сжатия с прогрессом
+
             for (i in 1..100 step 10) {
                 setProgress(workDataOf("progress" to i))
                 delay(200)
