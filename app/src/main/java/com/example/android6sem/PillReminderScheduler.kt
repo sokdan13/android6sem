@@ -25,7 +25,7 @@ class PillReminderScheduler(private val context: Context) {
 
         val calendar = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, 20)
-            set(Calendar.MINUTE, 18)
+            set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 0)
 
             if (timeInMillis <= System.currentTimeMillis()) {
@@ -55,7 +55,7 @@ class PillReminderScheduler(private val context: Context) {
     fun getNextReminderTime(): String {
         val calendar = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, 20)
-            set(Calendar.MINUTE, 18)
+            set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 0)
         }
 

@@ -26,11 +26,12 @@ class MainActivity : ComponentActivity() {
     private lateinit var preferencesManager: PreferencesManager
     private lateinit var reminderScheduler: PillReminderScheduler
 
+    // уведомления не будут работать
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (!isGranted) {
-            // Показываем сообщение, что уведомления не будут работать
+
         }
     }
 
@@ -40,7 +41,7 @@ class MainActivity : ComponentActivity() {
         preferencesManager = PreferencesManager(this)
         reminderScheduler = PillReminderScheduler(this)
 
-        // Запрашиваем разрешение на уведомления для Android 13+
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             requestPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
         }
@@ -67,7 +68,7 @@ fun ReminderScreen(
     var isEnabled by remember { mutableStateOf(false) }
     var nextReminderText by remember { mutableStateOf("") }
 
-    // Загружаем состояние из DataStore
+
     LaunchedEffect(Unit) {
         preferencesManager.isReminderEnabled.collect { enabled ->
             isEnabled = enabled
@@ -86,7 +87,6 @@ fun ReminderScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Индикатор состояния
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(bottom = 32.dp)
@@ -104,14 +104,12 @@ fun ReminderScreen(
             )
         }
 
-        // Заголовок
         Text(
             text = "Напоминание о таблетке",
             fontSize = 24.sp,
             modifier = Modifier.padding(bottom = 16.dp)
         )
 
-        // Информация о следующем напоминании
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -127,7 +125,6 @@ fun ReminderScreen(
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // Кнопка включения/выключения
         Button(
             onClick = {
                 scope.launch {
@@ -156,7 +153,6 @@ fun ReminderScreen(
             )
         }
 
-        // Для Android 12+ нужно отдельно запрашивать разрешение на точные будильники
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             Spacer(modifier = Modifier.height(16.dp))
 
