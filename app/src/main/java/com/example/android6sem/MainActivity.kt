@@ -3,210 +3,206 @@ package com.example.android6sem
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.Image
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import coil.compose.rememberAsyncImagePainter
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import androidx.compose.ui.Modifier
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import com.example.android6sem.ui.theme.Android6semTheme
-import kotlinx.coroutines.*
-import kotlinx.coroutines.Dispatchers.IO
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
-import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
+
 
 class MainActivity : ComponentActivity() {
+    private val repository by lazy { SocialRepository(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 
         setContent {
             Android6semTheme {
-                SocialFeedScreen()
+                SocialFeedScreen(repository)
             }
         }
     }
 }
 
-@Serializable
-data class Post(
-    val id: Int,
-    val userId: Int,
-    val title: String,
-    val body: String,
-    val avatarUrl: String
-)
 
-@Serializable
-data class Comment(
-    val postId: Int,
-    val id: Int,
-    val name: String,
-    val body: String
-)
-
-sealed class PostState {
-    object Loading : PostState()
-    data class Success(val post: Post, val avatar: String, val comments: List<Comment>) : PostState()
-    data class Error(val message: String) : PostState()
-}
-
-// Класс для хранения состояния с уникальным ключом
-data class PostItem(
-    val state: PostState,
-    val key: String = "${System.currentTimeMillis()}_${(Math.random() * 1000000).toInt()}"
-)
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SocialFeedScreen() {
+fun SocialFeedScreen(repository: SocialRepository) {
+    var posts by remember { mutableStateOf<List<SocialPost>>(emptyList()) }
+    var postsWithData by remember { mutableStateOf<List<PostWithData>>(emptyList()) }
+    var isLoading by remember { mutableStateOf(false) }
 
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
+    val coroutineScope = rememberCoroutineScope()
+    var loadJob by remember { mutableStateOf<Job?>(null) }
 
-    var postItems by remember { mutableStateOf<List<PostItem>>(emptyList()) }
-    var job by remember { mutableStateOf<Job?>(null) }
-    var isRefreshing by remember { mutableStateOf(false) }
 
-    fun loadPosts() {
-        job?.cancel()
-        isRefreshing = true
 
-        job = scope.launch {
-            try {
-                val posts = withContext(IO) {
-                    delay(1000) // Имитация загрузки
-                    val jsonAsString = context.resources
-                        .openRawResource(R.raw.social_posts)
-                        .bufferedReader()
-                        .readText()
-                    Json.decodeFromString<List<Post>>(jsonAsString)
-                }
+    fun launchPostDataLoading(
+        postData: PostWithData,
+        repo: SocialRepository
+    ) {
+        coroutineScope.launch {
+            // Загружаем аватар
+            launch {
+                try {
+                    delay((300..1000).random().toLong())
 
-                // Создаем Loading элементы с уникальными ключами
-                postItems = posts.map {
-                    PostItem(PostState.Loading)
-                }
-
-                posts.forEachIndexed { index, post ->
-                    launch {
-                        try {
-                            supervisorScope {
-                                val avatarDeferred = async {
-                                    delay(500 + (index * 100).toLong()) // Разное время загрузки
-                                    post.avatarUrl
-                                }
-
-                                val commentsDeferred = async {
-                                    delay(800) // Имитация загрузки
-                                    val jsonAsString = context.resources
-                                        .openRawResource(R.raw.comments)
-                                        .bufferedReader()
-                                        .readText()
-                                    val allComments = Json.decodeFromString<List<Comment>>(jsonAsString)
-                                    allComments.filter { it.postId == post.id }
-                                }
-
-                                val avatar = try {
-                                    avatarDeferred.await()
-                                } catch (e: Exception) {
-                                    "error"
-                                }
-
-                                val comments = try {
-                                    commentsDeferred.await()
-                                } catch (e: Exception) {
-                                    emptyList()
-                                }
-
-                                postItems = postItems.toMutableList().also {
-                                    it[index] = PostItem(PostState.Success(post, avatar, comments))
-                                }
-                            }
-                        } catch (e: Exception) {
-                            postItems = postItems.toMutableList().also {
-                                it[index] = PostItem(PostState.Error("Ошибка загрузки"))
-                            }
+                    postsWithData = postsWithData.map {
+                        if (it.postId.id == postData.postId.id) {
+                            it.copy(avatarState = LoadState.SUCCESS)
+                        } else {
+                            it
+                        }
+                    }
+                } catch (e: Exception) {
+                    postsWithData = postsWithData.map {
+                        if (it.postId.id == postData.postId.id) {
+                            it.copy(avatarState = LoadState.ERROR)
+                        } else {
+                            it
                         }
                     }
                 }
-            } catch (e: Exception) {
-                // Ошибка загрузки постов
-                postItems = listOf(PostItem(PostState.Error("Не удалось загрузить посты")))
-            } finally {
-                isRefreshing = false
             }
-        }
-    }
 
-    LaunchedEffect(Unit) {
-        loadPosts()
-    }
-
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Социальная лента") },
-                actions = {
-                    IconButton(
-                        onClick = { loadPosts() },
-                        enabled = !isRefreshing
-                    ) {
-                        if (isRefreshing) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(24.dp),
-                                strokeWidth = 2.dp
+            // Загружаем комментарии
+            launch {
+                try {
+                    val comments = repo.loadComments(postData.postId.id)
+                    postsWithData = postsWithData.map {
+                        if (it.postId.id == postData.postId.id) {
+                            it.copy(
+                                comments = comments,
+                                commentsState = LoadState.SUCCESS
                             )
                         } else {
-                            Icon(Icons.Default.Refresh, contentDescription = "Обновить")
+                            it
+                        }
+                    }
+                } catch (e: Exception) {
+                    postsWithData = postsWithData.map {
+                        if (it.postId.id == postData.postId.id) {
+                            it.copy(commentsState = LoadState.ERROR)
+                        } else {
+                            it
                         }
                     }
                 }
-            )
+            }
         }
-    ) { paddingValues ->
-        LazyColumn(
+    }
+
+
+    fun loadPosts(repo: SocialRepository) {
+        loadJob?.cancel()
+        loadJob = coroutineScope.launch {
+            isLoading = true
+            postsWithData = emptyList()
+
+            try {
+                val loadedPosts = withContext(Dispatchers.IO) {
+                    repo.loadPosts()
+                }
+                posts = loadedPosts
+
+                postsWithData = loadedPosts.map { post ->
+                    PostWithData(
+                        postId = post,
+                        avatarState = LoadState.LOADING,
+                        commentsState = LoadState.LOADING
+                    )
+                }
+
+                postsWithData.forEach { postData ->
+                    launchPostDataLoading(postData, repo)
+                }
+
+            } catch (e: Exception) {
+                println("Ошибка загрузки постов: ${e.message}")
+            } finally {
+                isLoading = false
+            }
+        }
+    }
+
+    // загрузка постов при запуске
+    LaunchedEffect(Unit) {
+        loadPosts(repository)
+    }
+
+    fun refresh() {
+        loadJob?.cancel()
+        loadPosts(repository)
+    }
+
+
+    Column(
+        modifier = Modifier.fillMaxSize()
+            .padding(top = 25.dp)
+    ) {
+        Row(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(8.dp)
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.Center
         ) {
-            items(
-                items = postItems,
-                key = { it.key } // Используем уникальный ключ из PostItem
-            ) { item ->
-                when (val state = item.state) {
-                    is PostState.Loading -> {
-                        PostCardSkeleton()
-                    }
-                    is PostState.Error -> {
-                        ErrorCard(message = state.message)
-                    }
-                    is PostState.Success -> {
-                        PostCard(
-                            post = state.post,
-                            avatar = state.avatar,
-                            comments = state.comments
-                        )
-                    }
+            Button(onClick = { refresh() }) {
+                Text("Обновить")
+            }
+        }
+
+        if (isLoading && postsWithData.isEmpty()) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(postsWithData) { postData ->
+                    PostCard(postData)
                 }
             }
         }
@@ -214,164 +210,133 @@ fun SocialFeedScreen() {
 }
 
 @Composable
-fun PostCard(
-    post: Post,
-    avatar: String,
-    comments: List<Comment>
-) {
+fun PostCard(postData: PostWithData) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        shape = RoundedCornerShape(12.dp)
+        modifier = Modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            // Заголовок с аватаркой
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                // Аватарка
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(if (avatar == "error") Color.Gray else Color.Transparent),
-                    contentAlignment = Alignment.Center
-                ) {
-                    if (avatar == "error") {
-                        Icon(
-                            Icons.Default.Person,
-                            contentDescription = null,
-                            tint = Color.White
+                when (postData.avatarState) {
+                    LoadState.LOADING -> {
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .padding(4.dp)
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(32.dp),
+                                strokeWidth = 2.dp
+                            )
+                        }
+                    }
+                    LoadState.SUCCESS -> {
+                        AsyncImage(
+                            model = ImageRequest.Builder(LocalContext.current)
+                                .data(postData.postId.avatarUrl)
+                                .crossfade(true)
+                                .build(),
+                            contentDescription = "Avatar",
+                            modifier = Modifier
+                                .size(40.dp)
+                                .padding(4.dp),
+                            error = androidx.compose.ui.res.painterResource(android.R.drawable.ic_menu_report_image)
                         )
-                    } else {
-                        Image(
-                            painter = rememberAsyncImagePainter(avatar),
-                            contentDescription = null,
-                            modifier = Modifier.fillMaxSize(),
-                            contentScale = ContentScale.Crop
-                        )
+                    }
+                    LoadState.ERROR -> {
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .padding(4.dp)
+                                .background(Color.Red),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("!", color = Color.White)
+                        }
                     }
                 }
 
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(30.dp))
 
-                // Имя пользователя и заголовок
-                Column {
-                    Text(
-                        text = "User ${post.userId}",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp
-                    )
-                    Text(
-                        text = post.title,
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 16.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+
+                Text(
+                    text = postData.postId.title,
+                    style = MaterialTheme.typography.titleMedium
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
             }
+            Text(
+                text = "Пользователь ${postData.postId.userId}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Текст поста
             Text(
-                text = post.body,
-                fontSize = 14.sp,
-                modifier = Modifier.padding(start = 48.dp)
+                text = postData.postId.body,
+                style = MaterialTheme.typography.bodyMedium
             )
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Комментарии
-            CommentsSection(comments)
-        }
-    }
-}
-
-@Composable
-fun CommentsSection(comments: List<Comment>) {
-    var showAllComments by remember { mutableStateOf(false) }
-
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-        ),
-        shape = RoundedCornerShape(8.dp)
-    ) {
-        Column(modifier = Modifier.padding(8.dp)) {
-            // Заголовок с количеством комментариев
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(bottom = 4.dp)
-            ) {
-                Icon(
-                    Icons.Default.Email,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = "Комментарии (${comments.size})",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
-            if (comments.isEmpty()) {
-                // Плейсхолдер если нет комментариев
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(vertical = 4.dp)
-                ) {
-                    Icon(
-                        Icons.Default.Info,
-                        contentDescription = null,
-                        modifier = Modifier.size(14.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = "Нет комментариев",
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            } else {
-                // Показываем комментарии
-                val commentsToShow = if (showAllComments) comments else comments.take(2)
-
-                commentsToShow.forEach { comment ->
-                    CommentItem(comment)
-                }
-
-                // Если комментариев больше 2 и не показываем все
-                if (comments.size > 2 && !showAllComments) {
-                    TextButton(
-                        onClick = { showAllComments = true },
-                        modifier = Modifier.padding(start = 8.dp)
-                    ) {
+            when (postData.commentsState) {
+                LoadState.LOADING -> {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp),
+                            strokeWidth = 1.dp
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Показать все ${comments.size} комментариев",
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.primary
+                            text = "Загрузка комментариев...",
+                            style = MaterialTheme.typography.bodySmall
                         )
                     }
                 }
-
-                // Если показываем все и их много
-                if (showAllComments && comments.size > 5) {
-                    TextButton(
-                        onClick = { showAllComments = false },
-                        modifier = Modifier.padding(start = 8.dp)
-                    ) {
+                LoadState.SUCCESS -> {
+                    if (postData.comments.isNotEmpty()) {
                         Text(
-                            text = "Скрыть",
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.primary
+                            text = "Комментарии (${postData.comments.size}):",
+                            style = MaterialTheme.typography.titleSmall
+                        )
+
+                        postData.comments.take(3).forEach { comment ->
+                            CommentItem(comment)
+                        }
+                    } else {
+                        Text(
+                            text = "Нет комментариев",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                LoadState.ERROR -> {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .size(16.dp)
+                                .background(Color.Red, shape = MaterialTheme.shapes.small),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                "!",
+                                color = Color.White,
+                                fontSize = MaterialTheme.typography.bodySmall.fontSize
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Ошибка загрузки комментариев",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.Red
                         )
                     }
                 }
@@ -382,130 +347,19 @@ fun CommentsSection(comments: List<Comment>) {
 
 @Composable
 fun CommentItem(comment: Comment) {
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 2.dp),
-        verticalAlignment = Alignment.Top
+            .padding(start = 8.dp, top = 4.dp)
     ) {
-        Icon(
-            Icons.Default.Person,
-            contentDescription = null,
-            modifier = Modifier.size(14.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
+        Text(
+            text = comment.name,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.primary
         )
-        Spacer(modifier = Modifier.width(4.dp))
-        Column {
-            Text(
-                text = comment.name,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                text = comment.body,
-                fontSize = 11.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-    }
-}
-
-@Composable
-fun PostCardSkeleton() {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        shape = RoundedCornerShape(12.dp)
-    ) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // Скелетон аватарки
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                )
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                Column {
-                    // Скелетон имени
-                    Box(
-                        modifier = Modifier
-                            .width(100.dp)
-                            .height(12.dp)
-                            .background(
-                                MaterialTheme.colorScheme.surfaceVariant,
-                                RoundedCornerShape(4.dp)
-                            )
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    // Скелетон заголовка
-                    Box(
-                        modifier = Modifier
-                            .width(150.dp)
-                            .height(16.dp)
-                            .background(
-                                MaterialTheme.colorScheme.surfaceVariant,
-                                RoundedCornerShape(4.dp)
-                            )
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Скелетон текста
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(14.dp)
-                    .background(
-                        MaterialTheme.colorScheme.surfaceVariant,
-                        RoundedCornerShape(4.dp)
-                    )
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(0.7f)
-                    .height(14.dp)
-                    .background(
-                        MaterialTheme.colorScheme.surfaceVariant,
-                        RoundedCornerShape(4.dp)
-                    )
-            )
-        }
-    }
-}
-
-@Composable
-fun ErrorCard(message: String) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.errorContainer
-        ),
-        shape = RoundedCornerShape(12.dp)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                Icons.Default.Close,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.error
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = message,
-                color = MaterialTheme.colorScheme.onErrorContainer
-            )
-        }
+        Text(
+            text = comment.body,
+            style = MaterialTheme.typography.bodySmall
+        )
     }
 }
