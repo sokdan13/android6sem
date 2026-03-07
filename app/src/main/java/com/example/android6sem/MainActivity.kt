@@ -79,7 +79,6 @@ fun SocialFeedScreen(repository: SocialRepository) {
         repo: SocialRepository
     ) {
         coroutineScope.launch {
-            // Загружаем аватар
             launch {
                 try {
                     delay((300..1000).random().toLong())
@@ -102,7 +101,6 @@ fun SocialFeedScreen(repository: SocialRepository) {
                 }
             }
 
-            // Загружаем комментарии
             launch {
                 try {
                     val comments = repo.loadComments(postData.postId.id)
@@ -162,7 +160,7 @@ fun SocialFeedScreen(repository: SocialRepository) {
         }
     }
 
-    // загрузка постов при запуске
+
     LaunchedEffect(Unit) {
         loadPosts(repository)
     }

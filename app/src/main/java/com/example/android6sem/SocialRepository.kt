@@ -54,11 +54,5 @@ class SocialRepository(private val context: Context) {
     }
 
 
-    suspend fun getAvatarUrl(url: String): String {
-        return withContext(Dispatchers.IO) {
-            delay((300..1000).random().toLong())
-            url
-        }
-    }
 
 }
