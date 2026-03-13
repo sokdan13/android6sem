@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Сделать практику",
+    "description": "Jetpack Compose TodoList",
+    "completed": false
+  },
+  {
+    "title": "Купить продукты",
+    "description": "Молоко и хлеб",
+    "completed": true
+  }
+]
