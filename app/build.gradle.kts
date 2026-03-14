@@ -51,7 +51,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    implementation("androidx.compose.foundation:foundation") // Этого нет в вашем TOML, добавим позже
+    implementation("androidx.compose.foundation:foundation")
 
     // ViewModel и Lifecycle
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0")
@@ -59,6 +59,7 @@ dependencies {
 
     // Для работы с изображениями
     implementation("io.coil-kt:coil-compose:2.5.0")
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
 
     // Testing
     testImplementation(libs.junit)

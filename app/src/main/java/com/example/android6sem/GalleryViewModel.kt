@@ -46,7 +46,6 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun onPhotoTaken() {
-        // Перезагружаем список фото после добавления нового
         loadPhotos()
     }
 
@@ -57,7 +56,6 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
             }
             if (success) {
                 _showExportSnackbar.value = true
-                // Сбрасываем флаг через некоторое время
                 viewModelScope.launch {
                     kotlinx.coroutines.delay(3000)
                     _showExportSnackbar.value = false
@@ -71,7 +69,7 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
             withContext(Dispatchers.IO) {
                 repository.deletePhoto(fileName)
             }
-            loadPhotos() // Перезагружаем список
+            loadPhotos()
         }
     }
 
@@ -79,7 +77,4 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
         return repository.getBitmapFromFile(fileName, size, size)
     }
 
-    fun resetExportSnackbar() {
-        _showExportSnackbar.value = false
-    }
 }

@@ -11,13 +11,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Share
@@ -47,9 +47,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 
@@ -66,7 +63,6 @@ fun GalleryScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
 
-    // Показываем Snackbar при экспорте
     LaunchedEffect(showExportSnackbar) {
         if (showExportSnackbar) {
             snackbarHostState.showSnackbar("Фото добавлено в галерею")
@@ -83,7 +79,7 @@ fun GalleryScreen(
             FloatingActionButton(
                 onClick = onTakePhotoClick
             ) {
-                Icon(Icons.Default.Favorite, contentDescription = "Сделать фото")
+                Icon(Icons.Default.Add, contentDescription = "Сделать фото")
             }
         },
         snackbarHost = {
@@ -106,9 +102,6 @@ fun GalleryScreen(
             } else {
                 PhotoGrid(
                     photos = photos,
-                    onPhotoLongClick = { fileName ->
-                        // Показываем контекстное меню
-                    },
                     onExportClick = { fileName ->
                         viewModel.exportPhoto(fileName)
                     },
@@ -147,7 +140,7 @@ fun EmptyGalleryContent(
         Button(
             onClick = onTakePhotoClick
         ) {
-            Icon(Icons.Default.Favorite, contentDescription = null)
+            Icon(Icons.Default.Add, contentDescription = null)
             Text("Сделать первое фото")
         }
     }
@@ -156,7 +149,6 @@ fun EmptyGalleryContent(
 @Composable
 fun PhotoGrid(
     photos: List<Photo>,
-    onPhotoLongClick: (String) -> Unit,
     onExportClick: (String) -> Unit,
     onDeleteClick: (String) -> Unit,
     viewModel: GalleryViewModel
@@ -170,7 +162,6 @@ fun PhotoGrid(
         items(photos) { photo ->
             PhotoThumbnail(
                 photo = photo,
-                onLongClick = { onPhotoLongClick(photo.fileName) },
                 onExport = { onExportClick(photo.fileName) },
                 onDelete = { onDeleteClick(photo.fileName) },
                 viewModel = viewModel
@@ -182,16 +173,14 @@ fun PhotoGrid(
 @Composable
 fun PhotoThumbnail(
     photo: Photo,
-    onLongClick: () -> Unit,
     onExport: () -> Unit,
     onDelete: () -> Unit,
     viewModel: GalleryViewModel
 ) {
     var showMenu by remember { mutableStateOf(false) }
     var bitmap by remember { mutableStateOf<Bitmap?>(null) }
-    val context = LocalContext.current
 
-    // Загружаем уменьшенное изображение для превью
+
     LaunchedEffect(photo.fileName) {
         bitmap = viewModel.getBitmapForThumbnail(photo.fileName, 300)
     }
@@ -204,7 +193,7 @@ fun PhotoThumbnail(
         Card(
             modifier = Modifier
                 .fillMaxSize()
-                .clickable { /* Просмотр фото */ }
+                .clickable { }
         ) {
             if (bitmap != null) {
                 Image(
@@ -222,7 +211,6 @@ fun PhotoThumbnail(
             }
         }
 
-        // Обработчик долгого нажатия
         Box(
             modifier = Modifier
                 .matchParentSize()

@@ -30,18 +30,14 @@ class MainActivity : ComponentActivity() {
         val storageGranted = if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
             permissions[Manifest.permission.WRITE_EXTERNAL_STORAGE] ?: false
         } else {
-            true // На Android 10+ не нужно разрешение на внешнее хранилище
+            true
         }
 
-        if (cameraGranted && storageGranted) {
-            // Разрешения получены
-        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Запрашиваем разрешения
         checkPermissions()
 
         setContent {

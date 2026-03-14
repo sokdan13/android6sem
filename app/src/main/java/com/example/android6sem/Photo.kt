@@ -18,7 +18,6 @@ data class Photo(
         fun fromFile(file: File): Photo? {
             return try {
                 val fileName = file.name
-                // Парсим дату из имени файла IMG_20250312_143022.jpg
                 val datePart = fileName.removePrefix("IMG_").removeSuffix(".jpg")
                 val date = try {
                     SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).parse(datePart)?.time ?: file.lastModified()

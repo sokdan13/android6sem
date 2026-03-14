@@ -25,7 +25,6 @@ fun CameraScreen(
     onPhotoTaken: () -> Unit,
     onCancel: () -> Unit
 ) {
-    val context = LocalContext.current
     var isCameraLaunched by remember { mutableStateOf(false) }
 
     val cameraLauncher = rememberLauncherForActivityResult(
