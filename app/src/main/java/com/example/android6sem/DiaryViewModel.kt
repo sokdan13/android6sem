@@ -1,87 +1,81 @@
 package com.example.android6sem
 
-import android.app.Application
-import androidx.compose.runtime.mutableStateListOf
-import androidx.lifecycle.AndroidViewModel
-import java.io.File
+import DiaryEntry
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
-class DiaryViewModel(application: Application) : AndroidViewModel(application) {
+class DiaryViewModel(
+    private val repository: DiaryRepository
+) : ViewModel() {
 
-    private val context = application.applicationContext
+    val entries: StateFlow<List<DiaryEntry>> = repository.entries
 
-    var entries = mutableStateListOf<DiaryEntry>()
-        private set
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
-    init {
-        loadEntries()
-    }
+    private val _error = MutableStateFlow<String?>(null)
+    val error: StateFlow<String?> = _error.asStateFlow()
 
-    private fun loadEntries() {
+    fun saveEntry(title: String, content: String, onComplete: (DiaryEntry?) -> Unit = {}) {
+        viewModelScope.launch {
+            _isLoading.value = true
+            _error.value = null
 
-        val dir = context.filesDir
-        val files = dir.listFiles() ?: return
+            val result = repository.saveEntry(title, content)
 
-        entries.clear()
-
-        files.forEach { file ->
-
-            if (!file.isFile) return@forEach   // <-- ВАЖНО
-
-            val text = file.readText()
-
-            val preview = text.take(40)
-
-            val name = file.name
-            val timestamp = name.substringBefore("_").toLongOrNull() ?: 0
-
-            entries.add(
-                DiaryEntry(
-                    fileName = name,
-                    title = name.substringAfter("_").removeSuffix(".txt"),
-                    text = preview,
-                    date = timestamp
-                )
-            )
+            _isLoading.value = false
+            result.onSuccess { entry ->
+                onComplete(entry)
+            }.onFailure { exception ->
+                _error.value = "Ошибка сохранения: ${exception.message}"
+                onComplete(null)
+            }
         }
     }
 
-    fun saveEntry(title: String, text: String) {
+    fun updateEntry(oldFileName: String, title: String, content: String, onComplete: (DiaryEntry?) -> Unit = {}) {
+        viewModelScope.launch {
+            _isLoading.value = true
+            _error.value = null
 
-        val timestamp = System.currentTimeMillis()
-        val safeTitle = title.replace(" ", "_")
+            val result = repository.updateEntry(oldFileName, title, content)
 
-        val fileName = if (title.isBlank())
-            "${timestamp}.txt"
-        else
-            "${timestamp}_${safeTitle}.txt"
-
-        val file = File(context.filesDir, fileName)
-
-        file.writeText(text)
-
-        val entry = DiaryEntry(
-            fileName = fileName,
-            title = title,
-            text = text.take(40),
-            date = timestamp
-        )
-
-        entries.add(0, entry)
-    }
-
-    fun deleteEntry(fileName: String) {
-
-        val file = File(context.filesDir, fileName)
-
-        if (file.exists()) {
-            file.delete()
+            _isLoading.value = false
+            result.onSuccess { entry ->
+                onComplete(entry)
+            }.onFailure { exception ->
+                _error.value = "Ошибка обновления: ${exception.message}"
+                onComplete(null)
+            }
         }
-
-        entries.removeAll { it.fileName == fileName }
     }
 
-    fun readEntry(fileName: String): String {
-        val file = File(context.filesDir, fileName)
-        return if (file.exists()) file.readText() else ""
+    fun deleteEntry(entry: DiaryEntry, onComplete: (Boolean) -> Unit = {}) {
+        viewModelScope.launch {
+            _isLoading.value = true
+            _error.value = null
+
+            val result = repository.deleteEntry(entry.fileName)
+
+            _isLoading.value = false
+            result.onSuccess {
+                onComplete(true)
+            }.onFailure { exception ->
+                _error.value = "Ошибка удаления: ${exception.message}"
+                onComplete(false)
+            }
+        }
+    }
+
+    fun getEntry(fileName: String): DiaryEntry? {
+        return repository.getEntry(fileName)
+    }
+
+    fun clearError() {
+        _error.value = null
     }
 }
