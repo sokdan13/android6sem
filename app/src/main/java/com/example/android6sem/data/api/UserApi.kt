@@ -12,21 +12,17 @@ import io.ktor.http.*
 class UserApi(private val client: HttpClient) {
 
     suspend fun login(request: LoginRequestDto): LoginResponseDto {
-        return client.post("https://dummyjson.com/auth/login") {
+        return client.post("/auth/login") {
             contentType(ContentType.Application.Json)
             setBody(request)
         }.body()
     }
 
-    suspend fun getUsers(token: String): UsersResponseDto {
-        return client.get("https://dummyjson.com/users") {
-            header("Authorization", "Bearer $token")
-        }.body()
+    suspend fun getUsers(): UsersResponseDto {
+        return client.get("/users").body()
     }
 
-    suspend fun getUserById(id: Int, token: String): UserDto {
-        return client.get("https://dummyjson.com/users/$id") {
-            header("Authorization", "Bearer $token")
-        }.body()
+    suspend fun getUserById(id: Int): UserDto {
+        return client.get("/users/$id").body()
     }
 }

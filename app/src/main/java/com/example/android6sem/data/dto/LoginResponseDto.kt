@@ -4,11 +4,13 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class LoginResponseDto(
+    val accessToken: String,
+    val refreshToken: String,
     val id: Int,
-    val firstName: String,
-    val lastName: String,
     val username: String,
     val email: String,
-    val image: String,
-    val token: String
+    val firstName: String,
+    val lastName: String,
+    val gender: String,
+    val image: String
 )

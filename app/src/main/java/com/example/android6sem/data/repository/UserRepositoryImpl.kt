@@ -13,30 +13,21 @@ class UserRepositoryImpl(
 ) : UserRepository {
 
     override suspend fun login(username: String, password: String): String {
+        val response = api.login(LoginRequestDto(username, password))
 
-        val response = api.login(
-            LoginRequestDto(username, password)
-        )
+        tokenStore.saveToken(response.accessToken)
 
-        tokenStore.saveToken(response.token)
-
-        return response.token
+        return response.accessToken
     }
 
     override suspend fun getUsers(): List<User> {
-
-        val token = tokenStore.getToken()
-
-        return api.getUsers(token)
+        return api.getUsers()
             .users
             .map { it.toDomain() }
     }
 
     override suspend fun getUserDetail(id: Int): User {
-
-        val token = tokenStore.getToken()
-
-        return api.getUserById(id, token)
+        return api.getUserById(id)
             .toDomain()
     }
 

@@ -11,8 +11,7 @@ import coil.compose.AsyncImage
 @Composable
 fun UserDetailScreen(
     viewModel: UserDetailViewModel,
-    userId: Int,
-    onLogout: () -> Unit
+    userId: Int
 ) {
 
     val user by viewModel.user.collectAsState()
@@ -42,15 +41,7 @@ fun UserDetailScreen(
 
             Text(it.email)
 
-            Spacer(Modifier.height(32.dp))
 
-            Button(
-                onClick = {
-                    viewModel.logout(onLogout)
-                }
-            ) {
-                Text("Выйти")
-            }
         }
     }
 }

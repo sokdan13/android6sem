@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.android6sem.domain.model.User
 import com.example.android6sem.domain.usecase.GetUsersUseCase
+import com.example.android6sem.domain.usecase.LogoutUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -22,7 +23,8 @@ sealed class UsersState {
 }
 
 class UsersViewModel(
-    private val getUsersUseCase: GetUsersUseCase
+    private val getUsersUseCase: GetUsersUseCase,
+    private val logoutUseCase: LogoutUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<UsersState>(UsersState.Loading)
@@ -50,6 +52,15 @@ class UsersViewModel(
                     "Ошибка загрузки пользователей"
                 )
             }
+        }
+    }
+    fun logout(onLogout: () -> Unit) {
+
+        viewModelScope.launch {
+
+            logoutUseCase()
+
+            onLogout()
         }
     }
 }
