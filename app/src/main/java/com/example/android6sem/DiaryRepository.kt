@@ -22,7 +22,6 @@ class DiaryRepository(private val context: Context) {
         loadAllEntries()
     }
 
-    // Полное сканирование папки (только при запуске)
     private fun loadAllEntries() {
         val files = diaryDir.listFiles { file -> file.extension == "txt" }
             ?.filter { it.isFile }
@@ -33,7 +32,6 @@ class DiaryRepository(private val context: Context) {
         _entries.value = files
     }
 
-    // Сохранение новой записи (без пересканирования)
     suspend fun saveEntry(title: String, content: String): Result<DiaryEntry> = withContext(Dispatchers.IO) {
         try {
             val fileName = DiaryEntry.createFileName(title)
@@ -58,7 +56,6 @@ class DiaryRepository(private val context: Context) {
         }
     }
 
-    // Обновление существующей записи
     suspend fun updateEntry(oldFileName: String, title: String, content: String): Result<DiaryEntry> = withContext(Dispatchers.IO) {
         try {
             val oldFile = File(diaryDir, oldFileName)
@@ -79,7 +76,7 @@ class DiaryRepository(private val context: Context) {
                 timestamp = System.currentTimeMillis()
             )
 
-            // Обновляем список
+
             _entries.value = _entries.value.map { entry ->
                 if (entry.fileName == oldFileName) updatedEntry else entry
             }.sortedByDescending { it.timestamp }

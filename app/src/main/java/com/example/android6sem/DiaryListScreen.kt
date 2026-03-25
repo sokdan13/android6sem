@@ -23,7 +23,7 @@ fun DiaryListScreen(
     val isLoading by viewModel.isLoading.collectAsState()
     val error by viewModel.error.collectAsState()
 
-    // Показываем Snackbar при ошибке
+
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(error) {
@@ -52,7 +52,6 @@ fun DiaryListScreen(
                 .padding(paddingValues)
         ) {
             if (entries.isEmpty() && !isLoading) {
-                // Пустой экран
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -60,11 +59,6 @@ fun DiaryListScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Text(
-                        text = "📝",
-                        fontSize = MaterialTheme.typography.displayLarge.fontSize
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
                     Text(
                         text = "У вас пока нет записей",
                         style = MaterialTheme.typography.titleLarge
