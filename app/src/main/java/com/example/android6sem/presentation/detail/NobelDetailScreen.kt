@@ -62,7 +62,7 @@ fun NobelDetailScreen(
 
                     prize.laureates.forEach { laureate ->
                         Text(
-                            text = "• ${laureate.name}",
+                            text = "• ${laureate.fullname}",
                             style = MaterialTheme.typography.bodyLarge
                         )
                         Spacer(modifier = Modifier.height(4.dp))
@@ -74,10 +74,10 @@ fun NobelDetailScreen(
                         style = MaterialTheme.typography.titleMedium
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = prize.motivation,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+//                    Text(
+//                        text = prize.motivation,
+//                        style = MaterialTheme.typography.bodyMedium
+//                    )
                 }
             }
         }

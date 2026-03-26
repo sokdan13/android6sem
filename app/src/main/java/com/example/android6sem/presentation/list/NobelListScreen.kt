@@ -189,17 +189,17 @@ fun NobelPrizeCard(
             Spacer(Modifier.height(8.dp))
 
             Text(
-                text = "Лауреаты: ${prize.laureates.joinToString { it.name }}",
+                text = "Лауреаты: ${prize.laureates.joinToString { it.fullname }}",
                 style = MaterialTheme.typography.bodyMedium
             )
 
             Spacer(Modifier.height(4.dp))
 
-            Text(
-                text = prize.motivation.take(100) + if (prize.motivation.length > 100) "..." else "",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+//            Text(
+//                text = prize.motivation.take(100) + if (prize.motivation.length > 100) "..." else "",
+//                style = MaterialTheme.typography.bodySmall,
+//                color = MaterialTheme.colorScheme.onSurfaceVariant
+//            )
         }
     }
 }
