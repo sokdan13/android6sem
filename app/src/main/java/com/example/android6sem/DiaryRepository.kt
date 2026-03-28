@@ -47,7 +47,6 @@ class DiaryRepository(private val context: Context) {
                 timestamp = System.currentTimeMillis()
             )
 
-            // Добавляем в начало списка без пересканирования
             _entries.value = listOf(newEntry) + _entries.value
 
             Result.success(newEntry)
