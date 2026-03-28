@@ -87,15 +87,13 @@ class DiaryRepository(private val context: Context) {
         }
     }
 
-    // Удаление записи (без пересканирования)
+
     suspend fun deleteEntry(fileName: String): Result<Unit> = withContext(Dispatchers.IO) {
         try {
             val file = File(diaryDir, fileName)
             if (file.exists()) {
                 file.delete()
             }
-
-            // Удаляем из списка без пересканирования
             _entries.value = _entries.value.filter { it.fileName != fileName }
 
             Result.success(Unit)
@@ -104,7 +102,6 @@ class DiaryRepository(private val context: Context) {
         }
     }
 
-    // Получение записи по имени файла
     fun getEntry(fileName: String): DiaryEntry? {
         return _entries.value.find { it.fileName == fileName }
     }
